@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Calendar · Wright HQ</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#15171c;color:#f2f3f5;font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:24px;text-align:center}
+.card{max-width:440px}
+.mark{width:12px;height:30px;background:#ff5245;transform:skewX(-14deg);margin:0 auto 18px}
+h1{font-size:30px;margin:0 0 10px;line-height:1.15}
+p{color:#b8bec7;margin:0 0 10px}
+.bad h1{color:#ffb4ab}
+</style>
+</head>
+<body>
+<div class="card" id="c"><div class="mark"></div><h1>Connecting…</h1></div>
+<script>
+{
+  const q = new URLSearchParams(location.search), c = document.getElementById('c');
+  const ok = q.get('ok'), err = q.get('error') || '';
+  const why = { access_denied: 'You cancelled the Google sign-in.', expired: 'That sign-in link expired. Try Connect again from Settings.', no_refresh: 'Google did not give long-term access. Try Connect again.' }[err] || err;
+  const h = document.createElement('h1'), p = document.createElement('p'), p2 = document.createElement('p');
+  if (ok) {
+    h.textContent = 'Google Calendar connected';
+    p.textContent = 'Your tasks and document dates will appear in a calendar called "Wright HQ" in Google Calendar within a minute.';
+    p2.textContent = 'You can close this page and go back to Wright HQ.';
+  } else {
+    c.className = 'card bad';
+    h.textContent = 'Google Calendar didn’t connect';
+    p.textContent = why || 'Something went wrong.';
+    p2.textContent = 'Close this page and try again from Settings in Wright HQ.';
+  }
+  c.replaceChildren(Object.assign(document.createElement('div'), { className: 'mark' }), h, p, p2);
+}
+</script>
+</body>
+</html>
